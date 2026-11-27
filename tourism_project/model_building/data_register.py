@@ -1,4 +1,5 @@
 import pandas as pd
+import os
 
 RAW_PATH = "tourism_project/data/tourism.csv"
 
