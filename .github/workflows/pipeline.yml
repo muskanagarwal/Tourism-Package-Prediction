@@ -38,6 +38,11 @@ jobs:
           python-version: "3.11"
       - name: Install Dependencies
         run: pip install -r tourism_project/requirements.txt
+      - name: Download Registered Dataset
+        uses: actions/download-artifact@v4
+        with:
+          name: registered-data
+          path: tourism_project/data
       - name: Run Data Preparation
         run: python tourism_project/model_building/prep.py
       - name: Upload Train Test Splits
@@ -64,6 +69,7 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           name: data-splits
+          path: tourism_project/model_building
       - name: Start MLflow Server
         run: |
           nohup mlflow ui --host 0.0.0.0 --port 5000 &  # Run MLflow UI in the background
