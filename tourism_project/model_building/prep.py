@@ -39,19 +39,6 @@ for feature in cat_features:
     if df[feature].isna().any():
         df[feature] = df[feature].fillna(df[feature].mode()[0])
 
-# Convert categorical variables into numerical labels
-print("\nTransforming categorical features...")
-
-encoder = LabelEncoder()
-
-# Specify the columns that require categorical encoding
-categorical_cols = ['TypeofContact', 'Occupation', 'Gender', 'ProductPitched', 'MaritalStatus', 'Designation']
-
-# Apply label encoding to the available categorical columns
-for feature in categorical_cols:
-    if feature in df.columns:
-        df[feature] = encoder.fit_transform(df[feature].astype(str))
-
 X = df.drop(columns=["ProdTaken"])
 y = df["ProdTaken"]
 
